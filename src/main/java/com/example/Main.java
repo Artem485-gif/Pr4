@@ -33,7 +33,6 @@ public class Main {
             System.out.println("1. Створити новий об'єкт одягу");
             System.out.println("2. Вивести всі об'єкти");
             System.out.println("3. Створити копію об'єкта");
-            System.out.println("4. Показати кількість створених об'єктів");
             System.out.println("5. Додати об'єкт до магазину");
             System.out.println("6. Показати товари магазину");
             System.out.println("7. Завершити роботу");
@@ -50,9 +49,6 @@ public class Main {
                     break;
                 case "3":
                     copyClothes();
-                    break;
-                case "4":
-                    showObjectCount();
                     break;
                 case "5":
                     addToStore();
@@ -146,15 +142,6 @@ public class Main {
 
         System.out.println("Копію успішно створено!");
         System.out.println(copy);
-    }
-
-    /**
-     * Виводить загальну кількість створених об'єктів.
-     */
-    private static void showObjectCount() {
-        System.out.println(
-                "Кількість створених об'єктів Clothes: "
-                        + Clothes.getObjectCount());
     }
 
     /**
@@ -325,3 +312,4 @@ public class Main {
         return result.toString();
     }
 }
+
