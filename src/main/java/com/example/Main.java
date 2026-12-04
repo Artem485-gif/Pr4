@@ -1,3 +1,4 @@
+
 package com.example;
 
 import java.util.ArrayList;
@@ -5,8 +6,7 @@ import java.util.Scanner;
 
 /**
  * Головний клас програми для керування одягом.
- * Демонструє роботу класів, копіювання об'єктів
- * та перерахувань.
+ * Демонструє наслідування та поліморфізм.
  */
 public class Main {
 
@@ -35,10 +35,11 @@ public class Main {
 
         while (running) {
             System.out.println("\n========== ГОЛОВНЕ МЕНЮ ==========");
-            System.out.println("1. Створити новий об'єкт одягу");
-            System.out.println("2. Вивести всі об'єкти");
-            System.out.println("3. Створити копію об'єкта");
-            System.out.println("4. Завершити роботу");
+            System.out.println("1. Створити звичайний об'єкт Clothes");
+            System.out.println("2. Створити штани (Pants)");
+            System.out.println("3. Створити сорочку (Shirts)");
+            System.out.println("4. Вивести всі об'єкти");
+            System.out.println("5. Завершити роботу");
             System.out.print("Ваш вибір: ");
 
             String choice = scanner.nextLine().trim();
@@ -48,18 +49,21 @@ public class Main {
                     createClothes();
                     break;
                 case "2":
-                    showClothes();
+                    createPants();
                     break;
                 case "3":
-                    copyClothes();
+                    createShirts();
                     break;
                 case "4":
+                    showClothes();
+                    break;
+                case "5":
                     running = false;
                     System.out.println("Програму завершено.");
                     break;
                 default:
                     System.out.println(
-                            "Помилка! Введіть число від 1 до 4.");
+                            "Помилка! Введіть число від 1 до 5.");
             }
         }
 
@@ -67,11 +71,11 @@ public class Main {
     }
 
     /**
-     * Створює новий об'єкт одягу.
+     * Створює звичайний об'єкт одягу.
      */
     private void createClothes() {
         try {
-            System.out.println("\n=== Створення нового об'єкта ===");
+            System.out.println("\n=== Створення об'єкта Clothes ===");
 
             String name = readText("Назва одягу: ");
 
@@ -92,7 +96,7 @@ public class Main {
 
             clothesList.add(clothes);
 
-            System.out.println("Об'єкт успішно створено!");
+            System.out.println("Об'єкт Clothes успішно створено!");
             System.out.println(clothes);
 
         } catch (IllegalArgumentException e) {
@@ -101,7 +105,74 @@ public class Main {
     }
 
     /**
+     * Створює об'єкт дочірнього класу Pants.
+     */
+    private void createPants() {
+        try {
+            System.out.println("\n=== Створення штанів Pants ===");
+
+            String name = readText("Назва штанів: ");
+
+            ClothingSize size = readEnum(
+                    "Розмір " + enumValues(ClothingSize.values()) + ": ",
+                    ClothingSize.class);
+
+            double price = readDouble("Ціна: ");
+            String brand = readText("Бренд: ");
+            int quantity = readInt("Кількість: ");
+            int waistSize = readInt("Обхват талії (см): ");
+            int length = readInt("Довжина штанів (см): ");
+
+            Pants pants = new Pants(
+                    name, size, price, brand, quantity,
+                    waistSize, length);
+
+            clothesList.add(pants);
+
+            System.out.println("Об'єкт Pants успішно створено!");
+            System.out.println(pants);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Помилка: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Створює об'єкт дочірнього класу Shirts.
+     */
+    private void createShirts() {
+        try {
+            System.out.println("\n=== Створення сорочки Shirts ===");
+
+            String name = readText("Назва сорочки: ");
+
+            ClothingSize size = readEnum(
+                    "Розмір " + enumValues(ClothingSize.values()) + ": ",
+                    ClothingSize.class);
+
+            double price = readDouble("Ціна: ");
+            String brand = readText("Бренд: ");
+            int quantity = readInt("Кількість: ");
+            String sleeveType = readText("Тип рукава: ");
+            int collarSize = readInt("Обхват коміра (см): ");
+
+            Shirts shirts = new Shirts(
+                    name, size, price, brand, quantity,
+                    sleeveType, collarSize);
+
+            clothesList.add(shirts);
+
+            System.out.println("Об'єкт Shirts успішно створено!");
+            System.out.println(shirts);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Помилка: " + e.getMessage());
+        }
+    }
+
+    /**
      * Виводить інформацію про всі створені об'єкти.
+     * Поліморфізм забезпечує виклик відповідного toString().
      */
     private void showClothes() {
         System.out.println("\n=== Список одягу ===");
@@ -114,31 +185,6 @@ public class Main {
         for (int i = 0; i < clothesList.size(); i++) {
             System.out.println((i + 1) + ". " + clothesList.get(i));
         }
-    }
-
-    /**
-     * Створює копію вибраного об'єкта за допомогою конструктора копіювання.
-     */
-    private void copyClothes() {
-        if (clothesList.isEmpty()) {
-            System.out.println("Немає об'єктів для копіювання.");
-            return;
-        }
-
-        showClothes();
-
-        int index = readInt("Введіть номер об'єкта для копіювання: ");
-
-        if (index > clothesList.size()) {
-            System.out.println("Об'єкта з таким номером немає.");
-            return;
-        }
-
-        Clothes copy = new Clothes(clothesList.get(index - 1));
-        clothesList.add(copy);
-
-        System.out.println("Копію успішно створено!");
-        System.out.println(copy);
     }
 
     /**
