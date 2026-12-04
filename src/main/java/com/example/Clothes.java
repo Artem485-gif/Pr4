@@ -14,13 +14,7 @@ public class Clothes {
     private double price;
     private String brand;
     private int quantity;
-
-    /**
-     * Лічильник створених об'єктів.
-     */
-    private static int objectCount = 0;
-
-    /**
+/**
      * Створює об'єкт одягу.
      *
      * @param name назва одягу
@@ -52,7 +46,6 @@ public class Clothes {
         setPrice(price);
         setBrand(brand);
         setQuantity(quantity);
-        objectCount++;
     }
 
     /**
@@ -121,16 +114,6 @@ public class Clothes {
         this.price = other.price;
         this.brand = other.brand;
         this.quantity = other.quantity;
-        objectCount++;
-    }
-
-    /**
-     * Повертає кількість створених об'єктів.
-     *
-     * @return кількість об'єктів
-     */
-    public static int getObjectCount() {
-        return objectCount;
     }
 
     /**
