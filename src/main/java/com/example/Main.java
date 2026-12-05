@@ -13,33 +13,63 @@ public class Main {
     private final Scanner scanner = new Scanner(System.in);
     private final ArrayList<Clothes> clothesList = new ArrayList<>();
 
-    /**
-     * Точка входу в програму.
-     *
-     * @param args аргументи командного рядка
-     */
     public static void main(String[] args) {
         Main application = new Main();
         application.run();
     }
 
     /**
-     * Запускає головне меню програми.
+     * Головне меню програми.
      */
     private void run() {
         System.out.println("====================================");
-        System.out.println("     ПРОГРАМА ОБЛІКУ ОДЯГУ");
+        System.out.println("       ПРОГРАМА ОБЛІКУ ОДЯГУ");
         System.out.println("====================================");
 
         boolean running = true;
 
         while (running) {
             System.out.println("\n========== ГОЛОВНЕ МЕНЮ ==========");
-            System.out.println("1. Створити звичайний об'єкт Clothes");
-            System.out.println("2. Створити штани (Pants)");
-            System.out.println("3. Створити сорочку (Shirts)");
-            System.out.println("4. Вивести всі об'єкти");
-            System.out.println("5. Завершити роботу");
+            System.out.println("1. Створити новий об'єкт");
+            System.out.println("2. Вивести інформацію про всі об'єкти");
+            System.out.println("3. Завершити роботу");
+            System.out.print("Ваш вибір: ");
+
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    createObjectMenu();
+                    break;
+                case "2":
+                    showClothes();
+                    break;
+                case "3":
+                    running = false;
+                    System.out.println("Програму завершено.");
+                    break;
+                default:
+                    System.out.println("Помилка! Введіть число від 1 до 3.");
+            }
+        }
+
+        scanner.close();
+    }
+
+    /**
+     * Підменю вибору типу об'єкта.
+     */
+    private void createObjectMenu() {
+        boolean choosing = true;
+
+        while (choosing) {
+            System.out.println("\n========== СТВОРЕННЯ ОБ'ЄКТА ==========");
+            System.out.println("1. Clothes — звичайний одяг");
+            System.out.println("2. Pants — штани");
+            System.out.println("3. Shirts — сорочка");
+            System.out.println("4. Jacket — куртка");
+            System.out.println("5. Shoes — взуття");
+            System.out.println("0. Повернутися до головного меню");
             System.out.print("Ваш вибір: ");
 
             String choice = scanner.nextLine().trim();
@@ -55,34 +85,31 @@ public class Main {
                     createShirts();
                     break;
                 case "4":
-                    showClothes();
+                    createJacket();
                     break;
                 case "5":
-                    running = false;
-                    System.out.println("Програму завершено.");
+                    createShoes();
+                    break;
+                case "0":
+                    choosing = false;
                     break;
                 default:
-                    System.out.println(
-                            "Помилка! Введіть число від 1 до 5.");
+                    System.out.println("Помилка! Введіть число від 0 до 5.");
             }
         }
-
-        scanner.close();
     }
 
     /**
-     * Створює звичайний об'єкт одягу.
+     * Створення звичайного об'єкта Clothes.
      */
     private void createClothes() {
         try {
-            System.out.println("\n=== Створення об'єкта Clothes ===");
+            System.out.println("\n=== Створення Clothes ===");
 
             String name = readText("Назва одягу: ");
-
             ClothingSize size = readEnum(
                     "Розмір " + enumValues(ClothingSize.values()) + ": ",
                     ClothingSize.class);
-
             ClothingType type = readEnum(
                     "Тип " + enumValues(ClothingType.values()) + ": ",
                     ClothingType.class);
@@ -94,10 +121,7 @@ public class Main {
             Clothes clothes = new Clothes(
                     name, size, type, price, brand, quantity);
 
-            clothesList.add(clothes);
-
-            System.out.println("Об'єкт Clothes успішно створено!");
-            System.out.println(clothes);
+            addObject(clothes);
 
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка: " + e.getMessage());
@@ -105,14 +129,13 @@ public class Main {
     }
 
     /**
-     * Створює об'єкт дочірнього класу Pants.
+     * Створення об'єкта Pants.
      */
     private void createPants() {
         try {
-            System.out.println("\n=== Створення штанів Pants ===");
+            System.out.println("\n=== Створення Pants ===");
 
             String name = readText("Назва штанів: ");
-
             ClothingSize size = readEnum(
                     "Розмір " + enumValues(ClothingSize.values()) + ": ",
                     ClothingSize.class);
@@ -127,10 +150,7 @@ public class Main {
                     name, size, price, brand, quantity,
                     waistSize, length);
 
-            clothesList.add(pants);
-
-            System.out.println("Об'єкт Pants успішно створено!");
-            System.out.println(pants);
+            addObject(pants);
 
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка: " + e.getMessage());
@@ -138,14 +158,13 @@ public class Main {
     }
 
     /**
-     * Створює об'єкт дочірнього класу Shirts.
+     * Створення об'єкта Shirts.
      */
     private void createShirts() {
         try {
-            System.out.println("\n=== Створення сорочки Shirts ===");
+            System.out.println("\n=== Створення Shirts ===");
 
             String name = readText("Назва сорочки: ");
-
             ClothingSize size = readEnum(
                     "Розмір " + enumValues(ClothingSize.values()) + ": ",
                     ClothingSize.class);
@@ -160,10 +179,7 @@ public class Main {
                     name, size, price, brand, quantity,
                     sleeveType, collarSize);
 
-            clothesList.add(shirts);
-
-            System.out.println("Об'єкт Shirts успішно створено!");
-            System.out.println(shirts);
+            addObject(shirts);
 
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка: " + e.getMessage());
@@ -171,27 +187,97 @@ public class Main {
     }
 
     /**
-     * Виводить інформацію про всі створені об'єкти.
-     * Поліморфізм забезпечує виклик відповідного toString().
+     * Створення об'єкта Jacket.
      */
-    private void showClothes() {
-        System.out.println("\n=== Список одягу ===");
+    private void createJacket() {
+        try {
+            System.out.println("\n=== Створення Jacket ===");
 
-        if (clothesList.isEmpty()) {
-            System.out.println("Список порожній.");
-            return;
-        }
+            String name = readText("Назва куртки: ");
+            ClothingSize size = readEnum(
+                    "Розмір " + enumValues(ClothingSize.values()) + ": ",
+                    ClothingSize.class);
 
-        for (int i = 0; i < clothesList.size(); i++) {
-            System.out.println((i + 1) + ". " + clothesList.get(i));
+            double price = readDouble("Ціна: ");
+            String brand = readText("Бренд: ");
+            int quantity = readInt("Кількість: ");
+            String season = readText("Сезон: ");
+            boolean hasHood = readYesNo("Наявність капюшона (так/ні): ");
+
+            Jacket jacket = new Jacket(
+                    name, size, price, brand, quantity,
+                    season, hasHood);
+
+            addObject(jacket);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Помилка: " + e.getMessage());
         }
     }
 
     /**
-     * Зчитує непорожній текст із клавіатури.
-     *
-     * @param message повідомлення для користувача
-     * @return введений текст
+     * Створення об'єкта Shoes.
+     */
+    private void createShoes() {
+        try {
+            System.out.println("\n=== Створення Shoes ===");
+
+            String name = readText("Назва взуття: ");
+            ClothingSize size = readEnum(
+                    "Розмір " + enumValues(ClothingSize.values()) + ": ",
+                    ClothingSize.class);
+
+            double price = readDouble("Ціна: ");
+            String brand = readText("Бренд: ");
+            int quantity = readInt("Кількість: ");
+            int shoeSize = readIntInRange(
+                    "Розмір взуття (15-50): ", 15, 50);
+            String material = readText("Матеріал: ");
+
+            Shoes shoes = new Shoes(
+                    name, size, price, brand, quantity,
+                    shoeSize, material);
+
+            addObject(shoes);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Помилка: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Додає створений об'єкт до спільного списку.
+     */
+    private void addObject(Clothes object) {
+        clothesList.add(object);
+
+        System.out.println("\nОб'єкт успішно створено та додано до списку!");
+        System.out.println(object);
+    }
+
+    /**
+     * Виведення інформації про всі об'єкти.
+     * Використовується поліморфний виклик toString().
+     */
+    private void showClothes() {
+        System.out.println("\n========== СПИСОК ОДЯГУ ==========");
+
+        if (clothesList.isEmpty()) {
+            System.out.println("Список порожній. Спочатку створіть об'єкт.");
+            return;
+        }
+
+        System.out.println("Загальна кількість об'єктів: "
+                + clothesList.size());
+
+        for (int i = 0; i < clothesList.size(); i++) {
+            System.out.println("\n" + (i + 1) + ". "
+                    + clothesList.get(i));
+        }
+    }
+
+    /**
+     * Зчитування непорожнього тексту.
      */
     private String readText(String message) {
         while (true) {
@@ -202,16 +288,12 @@ public class Main {
                 return value;
             }
 
-            System.out.println(
-                    "Помилка! Поле не може бути порожнім.");
+            System.out.println("Помилка! Поле не може бути порожнім.");
         }
     }
 
     /**
-     * Зчитує та перевіряє додатне число.
-     *
-     * @param message повідомлення для користувача
-     * @return введене число
+     * Зчитування додатного числа.
      */
     private double readDouble(String message) {
         while (true) {
@@ -225,51 +307,74 @@ public class Main {
                     return value;
                 }
 
-                System.out.println(
-                        "Помилка! Ціна повинна бути більшою за 0.");
+                System.out.println("Помилка! Число повинно бути більшим за 0.");
 
             } catch (NumberFormatException e) {
-                System.out.println(
-                        "Помилка! Введіть числове значення.");
+                System.out.println("Помилка! Введіть числове значення.");
             }
         }
     }
 
     /**
-     * Зчитує та перевіряє додатне ціле число.
-     *
-     * @param message повідомлення для користувача
-     * @return введене ціле число
+     * Зчитування додатного цілого числа.
      */
     private int readInt(String message) {
         while (true) {
             System.out.print(message);
 
             try {
-                int value = Integer.parseInt(
-                        scanner.nextLine().trim());
+                int value = Integer.parseInt(scanner.nextLine().trim());
 
                 if (value > 0) {
                     return value;
                 }
 
-                System.out.println(
-                        "Помилка! Число повинно бути більшим за 0.");
+                System.out.println("Помилка! Число повинно бути більшим за 0.");
 
             } catch (NumberFormatException e) {
-                System.out.println(
-                        "Помилка! Введіть ціле число.");
+                System.out.println("Помилка! Введіть ціле число.");
             }
         }
     }
 
     /**
-     * Зчитує значення перерахування.
-     *
-     * @param message повідомлення для користувача
-     * @param enumClass клас перерахування
-     * @param <T> тип перерахування
-     * @return вибране значення
+     * Зчитування цілого числа в заданому діапазоні.
+     */
+    private int readIntInRange(String message, int min, int max) {
+        while (true) {
+            int value = readInt(message);
+
+            if (value >= min && value <= max) {
+                return value;
+            }
+
+            System.out.println("Помилка! Значення повинно бути від "
+                    + min + " до " + max + ".");
+        }
+    }
+
+    /**
+     * Зчитування відповіді так/ні.
+     */
+    private boolean readYesNo(String message) {
+        while (true) {
+            System.out.print(message);
+            String value = scanner.nextLine().trim().toLowerCase();
+
+            if (value.equals("так") || value.equals("т")) {
+                return true;
+            }
+
+            if (value.equals("ні") || value.equals("н")) {
+                return false;
+            }
+
+            System.out.println("Помилка! Введіть «так» або «ні».");
+        }
+    }
+
+    /**
+     * Зчитування значення перерахування.
      */
     private <T extends Enum<T>> T readEnum(
             String message, Class<T> enumClass) {
@@ -288,11 +393,7 @@ public class Main {
     }
 
     /**
-     * Формує рядок із доступних значень перерахування.
-     *
-     * @param values масив значень перерахування
-     * @param <T> тип перерахування
-     * @return рядок із доступними значеннями
+     * Формування рядка доступних значень перерахування.
      */
     private <T extends Enum<T>> String enumValues(T[] values) {
         StringBuilder result = new StringBuilder();
