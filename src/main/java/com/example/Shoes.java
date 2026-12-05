@@ -1,4 +1,4 @@
-﻿package com.example;
+package com.example;
 
 /**
  * Дочірній клас для представлення взуття.
