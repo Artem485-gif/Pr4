@@ -26,6 +26,9 @@ public class Main {
         System.out.println("       ПРОГРАМА ОБЛІКУ ОДЯГУ");
         System.out.println("====================================");
 
+        // Завантаження об'єктів із файлу під час запуску
+        clothesList.addAll(FileStorage.loadFromFile());
+
         boolean running = true;
 
         while (running) {
@@ -45,6 +48,7 @@ public class Main {
                     showClothes();
                     break;
                 case "3":
+                    FileStorage.saveToFile(clothesList);
                     running = false;
                     System.out.println("Програму завершено.");
                     break;
@@ -409,3 +413,5 @@ public class Main {
         return result.toString();
     }
 }
+
+
