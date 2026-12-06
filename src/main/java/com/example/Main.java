@@ -33,33 +33,170 @@ public class Main {
 
         while (running) {
             System.out.println("\n========== ГОЛОВНЕ МЕНЮ ==========");
-            System.out.println("1. Створити новий об'єкт");
-            System.out.println("2. Вивести інформацію про всі об'єкти");
-            System.out.println("3. Завершити роботу");
+            System.out.println("1. Пошук об'єкта");
+            System.out.println("2. Створити новий об'єкт");
+            System.out.println("3. Вивести інформацію про всі об'єкти");
+            System.out.println("4. Завершити роботу");
             System.out.print("Ваш вибір: ");
 
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
                 case "1":
-                    createObjectMenu();
+                    searchMenu();
                     break;
                 case "2":
-                    showClothes();
+                    createObjectMenu();
                     break;
                 case "3":
+                    showClothes();
+                    break;
+                case "4":
                     FileStorage.saveToFile(clothesList);
                     running = false;
                     System.out.println("Програму завершено.");
                     break;
                 default:
-                    System.out.println("Помилка! Введіть число від 1 до 3.");
+                    System.out.println("Помилка! Введіть число від 1 до 4.");
             }
         }
 
         scanner.close();
     }
 
+    /**
+     * Підменю пошуку об'єктів.
+     */
+    private void searchMenu() {
+        boolean searching = true;
+
+        while (searching) {
+            System.out.println("\n========== ПОШУК ОБ'ЄКТА ==========");
+            System.out.println("1. Пошук за назвою");
+            System.out.println("2. Пошук за брендом");
+            System.out.println("3. Пошук за діапазоном цін");
+            System.out.println("0. Повернутися до головного меню");
+            System.out.print("Ваш вибір: ");
+
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    System.out.print("Введіть назву одягу: ");
+                    String name = scanner.nextLine().trim();
+                    displaySearchResults(searchByName(name));
+                    break;
+                case "2":
+                    System.out.print("Введіть бренд: ");
+                    String brand = scanner.nextLine().trim();
+                    displaySearchResults(searchByBrand(brand));
+                    break;
+                case "3":
+                    double minPrice = readSearchPrice("Введіть мінімальну ціну: ");
+                    double maxPrice = readSearchPrice("Введіть максимальну ціну: ");
+
+                    while (maxPrice < minPrice) {
+                        System.out.println("Максимальна ціна не може бути меншою за мінімальну.");
+                        maxPrice = readSearchPrice("Введіть максимальну ціну ще раз: ");
+                    }
+
+                    displaySearchResults(searchByPriceRange(minPrice, maxPrice));
+                    break;
+                case "0":
+                    searching = false;
+                    break;
+                default:
+                    System.out.println("Помилка! Введіть число від 0 до 3.");
+            }
+        }
+    }
+
+    /**
+     * Пошук об'єктів за назвою.
+     */
+    private ArrayList<Clothes> searchByName(String name) {
+        ArrayList<Clothes> results = new ArrayList<>();
+        String searchName = name.toLowerCase(java.util.Locale.ROOT);
+
+        for (Clothes clothes : clothesList) {
+            if (clothes.getName().toLowerCase(java.util.Locale.ROOT).contains(searchName)) {
+                results.add(clothes);
+            }
+        }
+
+        return results;
+    }
+
+    /**
+     * Пошук об'єктів за брендом.
+     */
+    private ArrayList<Clothes> searchByBrand(String brand) {
+        ArrayList<Clothes> results = new ArrayList<>();
+        String searchBrand = brand.toLowerCase(java.util.Locale.ROOT);
+
+        for (Clothes clothes : clothesList) {
+            if (clothes.getBrand().toLowerCase(java.util.Locale.ROOT).contains(searchBrand)) {
+                results.add(clothes);
+            }
+        }
+
+        return results;
+    }
+
+    /**
+     * Пошук об'єктів за діапазоном цін.
+     */
+    private ArrayList<Clothes> searchByPriceRange(double minPrice, double maxPrice) {
+        ArrayList<Clothes> results = new ArrayList<>();
+
+        for (Clothes clothes : clothesList) {
+            if (clothes.getPrice() >= minPrice && clothes.getPrice() <= maxPrice) {
+                results.add(clothes);
+            }
+        }
+
+        return results;
+    }
+
+    /**
+     * Введення ціни для пошуку з перевіркою коректності.
+     */
+    private double readSearchPrice(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = scanner.nextLine().trim().replace(',', '.');
+
+            try {
+                double price = Double.parseDouble(input);
+
+                if (price >= 0 && Double.isFinite(price)) {
+                    return price;
+                }
+
+                System.out.println("Ціна повинна бути невід'ємним числом.");
+            } catch (NumberFormatException exception) {
+                System.out.println("Помилка! Введіть коректне число.");
+            }
+        }
+    }
+
+    /**
+     * Виведення результатів пошуку.
+     */
+    private void displaySearchResults(ArrayList<Clothes> results) {
+        if (results.isEmpty()) {
+            System.out.println("За заданими критеріями об'єктів не знайдено.");
+            return;
+        }
+
+        System.out.println("\n========== РЕЗУЛЬТАТИ ПОШУКУ ==========");
+        for (Clothes clothes : results) {
+            System.out.println(clothes);
+            System.out.println("------------------------------------");
+        }
+
+        System.out.println("Знайдено об'єктів: " + results.size());
+    }
     /**
      * Підменю вибору типу об'єкта.
      */
