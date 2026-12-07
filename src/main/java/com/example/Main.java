@@ -12,10 +12,16 @@ public class Main {
 
     private final Scanner scanner = new Scanner(System.in);
     private final Store store = new Store("Магазин одягу");
+    private DatabaseManager databaseManager;
 
     public static void main(String[] args) {
         Main application = new Main();
-        application.run();
+        try (DatabaseManager database = new DatabaseManager("src/main/resources/db.properties")) {
+            application.databaseManager = database;
+            application.run();
+        } catch (java.io.IOException | java.sql.SQLException e) {
+            System.out.println("Помилка роботи з базою даних: " + e.getMessage());
+        }
     }
 
     /**
@@ -348,7 +354,13 @@ public class Main {
     private void addObject(Clothes object) {
         store.addNewClothes(object, object.getQuantity());
 
-        System.out.println("\nОб'єкт успішно створено та додано до списку!");
+        try {
+            databaseManager.saveClothes(object);
+            System.out.println("\nОб'єкт успішно додано до списку та бази даних!");
+        } catch (java.sql.SQLException e) {
+            System.out.println("Помилка збереження в базу даних: " + e.getMessage());
+        }
+
         System.out.println(object);
     }
 
