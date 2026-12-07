@@ -68,7 +68,7 @@ public class DatabaseManager implements AutoCloseable {
 
         String sql = """
                 INSERT INTO clothes (
-                    item_class, name, size, clothing_type, price, brand,
+                    type, name, size, clothing_type, price, brand,
                     quantity, waist_size, length, sleeve_type, collar_size,
                     season, has_hood, shoe_size, material
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)

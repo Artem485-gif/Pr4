@@ -15,11 +15,18 @@ public class Main {
     private DatabaseManager databaseManager;
 
     public static void main(String[] args) {
+        if (args.length == 0) {
+            System.out.println("Вкажіть шлях до конфігураційного файлу!");
+            return;
+        }
+
         Main application = new Main();
-        try (DatabaseManager database = new DatabaseManager("src/main/resources/db.properties")) {
+
+        try (DatabaseManager database = new DatabaseManager(args[0])) {
             application.databaseManager = database;
             application.run();
-        } catch (java.io.IOException | java.sql.SQLException e) {
+        } catch (java.io.IOException | java.sql.SQLException
+                 | IllegalArgumentException e) {
             System.out.println("Помилка роботи з базою даних: " + e.getMessage());
         }
     }
@@ -507,5 +514,7 @@ public class Main {
         return result.toString();
     }
 }
+
+
 
 
