@@ -1,0 +1,208 @@
+package com.example;
+
+import java.util.ArrayList;
+import java.util.Locale;
+
+/**
+ * Клас магазину для зберігання колекції одягу.
+ * Реалізує агрегацію об'єктів класу Clothes.
+ */
+public class Store {
+
+    private String name;
+    private ArrayList<Clothes> clothesList;
+
+    public Store(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Назва магазину не може бути порожньою!");
+        }
+
+        this.name = name.trim();
+        this.clothesList = new ArrayList<>();
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getProductCount() {
+        return clothesList.size();
+    }
+
+    public ArrayList<Clothes> getClothesList() {
+        return new ArrayList<>(clothesList);
+    }
+
+    /**
+     * Додає товар або збільшує кількість існуючого.
+     */
+    public void addNewClothes(Clothes cl, int quantity) {
+        if (cl == null) {
+            throw new IllegalArgumentException(
+                    "Товар не може бути null!");
+        }
+
+        if (quantity <= 0) {
+            throw new IllegalArgumentException(
+                    "Кількість повинна бути більшою за 0!");
+        }
+
+        for (Clothes existing : clothesList) {
+            if (isSameProduct(existing, cl)) {
+                existing.setQuantity(
+                        existing.getQuantity() + quantity);
+                return;
+            }
+        }
+
+        cl.setQuantity(quantity);
+        clothesList.add(cl);
+    }
+
+    /**
+     * Порівнює товари без урахування їх кількості.
+     */
+    private boolean isSameProduct(Clothes first, Clothes second) {
+        if (first.getClass() != second.getClass()) {
+            return false;
+        }
+
+        boolean sameBasicFields =
+                first.getName().equalsIgnoreCase(second.getName())
+                && first.getClothingSize() == second.getClothingSize()
+                && first.getType() == second.getType()
+                && Double.compare(first.getPrice(),
+                        second.getPrice()) == 0
+                && first.getBrand().equalsIgnoreCase(second.getBrand());
+
+        if (!sameBasicFields) {
+            return false;
+        }
+
+        if (first instanceof Pants) {
+            Pants p1 = (Pants) first;
+            Pants p2 = (Pants) second;
+
+            return p1.getWaistSize() == p2.getWaistSize()
+                    && p1.getLength() == p2.getLength();
+        }
+
+        if (first instanceof Shirts) {
+            Shirts s1 = (Shirts) first;
+            Shirts s2 = (Shirts) second;
+
+            return s1.getSleeveType().equalsIgnoreCase(
+                    s2.getSleeveType())
+                    && s1.getCollarSize() == s2.getCollarSize();
+        }
+
+        if (first instanceof Jacket) {
+            Jacket j1 = (Jacket) first;
+            Jacket j2 = (Jacket) second;
+
+            return j1.getSeason().equalsIgnoreCase(j2.getSeason())
+                    && j1.isHasHood() == j2.isHasHood();
+        }
+
+        if (first instanceof Shoes) {
+            Shoes sh1 = (Shoes) first;
+            Shoes sh2 = (Shoes) second;
+
+            return sh1.getShoeSize() == sh2.getShoeSize()
+                    && sh1.getMaterial().equalsIgnoreCase(
+                            sh2.getMaterial());
+        }
+
+        return true;
+    }
+
+    /**
+     * Пошук за назвою.
+     */
+    public ArrayList<Clothes> searchByName(String name) {
+        ArrayList<Clothes> results = new ArrayList<>();
+
+        if (name == null || name.trim().isEmpty()) {
+            return results;
+        }
+
+        String searchName = name.toLowerCase(Locale.ROOT);
+
+        for (Clothes clothes : clothesList) {
+            if (clothes.getName().toLowerCase(Locale.ROOT)
+                    .contains(searchName)) {
+                results.add(clothes);
+            }
+        }
+
+        return results;
+    }
+
+    /**
+     * Пошук за брендом.
+     */
+    public ArrayList<Clothes> searchByBrand(String brand) {
+        ArrayList<Clothes> results = new ArrayList<>();
+
+        if (brand == null || brand.trim().isEmpty()) {
+            return results;
+        }
+
+        String searchBrand = brand.toLowerCase(Locale.ROOT);
+
+        for (Clothes clothes : clothesList) {
+            if (clothes.getBrand().toLowerCase(Locale.ROOT)
+                    .contains(searchBrand)) {
+                results.add(clothes);
+            }
+        }
+
+        return results;
+    }
+
+    /**
+     * Пошук за діапазоном цін.
+     */
+    public ArrayList<Clothes> searchByPriceRange(
+            double minPrice, double maxPrice) {
+
+        ArrayList<Clothes> results = new ArrayList<>();
+
+        if (!Double.isFinite(minPrice)
+                || !Double.isFinite(maxPrice)
+                || minPrice < 0
+                || maxPrice < minPrice) {
+            throw new IllegalArgumentException(
+                    "Некоректний діапазон цін!");
+        }
+
+        for (Clothes clothes : clothesList) {
+            if (clothes.getPrice() >= minPrice
+                    && clothes.getPrice() <= maxPrice) {
+                results.add(clothes);
+            }
+        }
+
+        return results;
+    }
+
+    /**
+     * Виведення всіх товарів.
+     */
+    public void displayAllClothes() {
+        if (clothesList.isEmpty()) {
+            System.out.println("Магазин не містить товарів.");
+            return;
+        }
+
+        System.out.println("\nМагазин: " + name);
+        System.out.println("Кількість різних товарів: "
+                + clothesList.size());
+
+        for (int i = 0; i < clothesList.size(); i++) {
+            System.out.println((i + 1) + ". "
+                    + clothesList.get(i));
+        }
+    }
+}

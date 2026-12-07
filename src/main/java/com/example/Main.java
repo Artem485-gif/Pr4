@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class Main {
 
     private final Scanner scanner = new Scanner(System.in);
-    private final ArrayList<Clothes> clothesList = new ArrayList<>();
+    private final Store store = new Store("Магазин одягу");
 
     public static void main(String[] args) {
         Main application = new Main();
@@ -27,7 +27,10 @@ public class Main {
         System.out.println("====================================");
 
         // Завантаження об'єктів із файлу під час запуску
-        clothesList.addAll(FileStorage.loadFromFile());
+        ArrayList<Clothes> loadedClothes = FileStorage.loadFromFile();
+        for (Clothes clothes : loadedClothes) {
+            store.addNewClothes(clothes, clothes.getQuantity());
+        }
 
         boolean running = true;
 
@@ -52,7 +55,7 @@ public class Main {
                     showClothes();
                     break;
                 case "4":
-                    FileStorage.saveToFile(clothesList);
+                    FileStorage.saveToFile(store.getClothesList());
                     running = false;
                     System.out.println("Програму завершено.");
                     break;
@@ -84,12 +87,12 @@ public class Main {
                 case "1":
                     System.out.print("Введіть назву одягу: ");
                     String name = scanner.nextLine().trim();
-                    displaySearchResults(searchByName(name));
+                    displaySearchResults(store.searchByName(name));
                     break;
                 case "2":
                     System.out.print("Введіть бренд: ");
                     String brand = scanner.nextLine().trim();
-                    displaySearchResults(searchByBrand(brand));
+                    displaySearchResults(store.searchByBrand(brand));
                     break;
                 case "3":
                     double minPrice = readSearchPrice("Введіть мінімальну ціну: ");
@@ -100,7 +103,7 @@ public class Main {
                         maxPrice = readSearchPrice("Введіть максимальну ціну ще раз: ");
                     }
 
-                    displaySearchResults(searchByPriceRange(minPrice, maxPrice));
+                    displaySearchResults(store.searchByPriceRange(minPrice, maxPrice));
                     break;
                 case "0":
                     searching = false;
@@ -109,53 +112,6 @@ public class Main {
                     System.out.println("Помилка! Введіть число від 0 до 3.");
             }
         }
-    }
-
-    /**
-     * Пошук об'єктів за назвою.
-     */
-    private ArrayList<Clothes> searchByName(String name) {
-        ArrayList<Clothes> results = new ArrayList<>();
-        String searchName = name.toLowerCase(java.util.Locale.ROOT);
-
-        for (Clothes clothes : clothesList) {
-            if (clothes.getName().toLowerCase(java.util.Locale.ROOT).contains(searchName)) {
-                results.add(clothes);
-            }
-        }
-
-        return results;
-    }
-
-    /**
-     * Пошук об'єктів за брендом.
-     */
-    private ArrayList<Clothes> searchByBrand(String brand) {
-        ArrayList<Clothes> results = new ArrayList<>();
-        String searchBrand = brand.toLowerCase(java.util.Locale.ROOT);
-
-        for (Clothes clothes : clothesList) {
-            if (clothes.getBrand().toLowerCase(java.util.Locale.ROOT).contains(searchBrand)) {
-                results.add(clothes);
-            }
-        }
-
-        return results;
-    }
-
-    /**
-     * Пошук об'єктів за діапазоном цін.
-     */
-    private ArrayList<Clothes> searchByPriceRange(double minPrice, double maxPrice) {
-        ArrayList<Clothes> results = new ArrayList<>();
-
-        for (Clothes clothes : clothesList) {
-            if (clothes.getPrice() >= minPrice && clothes.getPrice() <= maxPrice) {
-                results.add(clothes);
-            }
-        }
-
-        return results;
     }
 
     /**
@@ -390,7 +346,7 @@ public class Main {
      * Додає створений об'єкт до спільного списку.
      */
     private void addObject(Clothes object) {
-        clothesList.add(object);
+        store.addNewClothes(object, object.getQuantity());
 
         System.out.println("\nОб'єкт успішно створено та додано до списку!");
         System.out.println(object);
@@ -403,18 +359,7 @@ public class Main {
     private void showClothes() {
         System.out.println("\n========== СПИСОК ОДЯГУ ==========");
 
-        if (clothesList.isEmpty()) {
-            System.out.println("Список порожній. Спочатку створіть об'єкт.");
-            return;
-        }
-
-        System.out.println("Загальна кількість об'єктів: "
-                + clothesList.size());
-
-        for (int i = 0; i < clothesList.size(); i++) {
-            System.out.println("\n" + (i + 1) + ". "
-                    + clothesList.get(i));
-        }
+        store.displayAllClothes();
     }
 
     /**
