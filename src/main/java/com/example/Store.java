@@ -220,12 +220,8 @@ public class Store {
         ArrayList<Clothes> sortedList =
                 new ArrayList<>(clothesList);
 
-        Comparator<Clothes> comparator = new Comparator<Clothes>() {
-            @Override
-            public int compare(Clothes o1, Clothes o2) {
-                return o1.getName().compareToIgnoreCase(o2.getName());
-            }
-        };
+        Comparator<Clothes> comparator =
+                (o1, o2) -> o1.getName().compareToIgnoreCase(o2.getName());
 
         Collections.sort(sortedList, comparator);
         displaySortedList(sortedList);
@@ -238,12 +234,8 @@ public class Store {
         ArrayList<Clothes> sortedList =
                 new ArrayList<>(clothesList);
 
-        Comparator<Clothes> comparator = new Comparator<Clothes>() {
-            @Override
-            public int compare(Clothes o1, Clothes o2) {
-                return Double.compare(o1.getPrice(), o2.getPrice());
-            }
-        };
+        Comparator<Clothes> comparator =
+                (o1, o2) -> Double.compare(o1.getPrice(), o2.getPrice());
 
         Collections.sort(sortedList, comparator);
         displaySortedList(sortedList);
@@ -256,12 +248,8 @@ public class Store {
         ArrayList<Clothes> sortedList =
                 new ArrayList<>(clothesList);
 
-        Comparator<Clothes> comparator = new Comparator<Clothes>() {
-            @Override
-            public int compare(Clothes o1, Clothes o2) {
-                return o1.getBrand().compareToIgnoreCase(o2.getBrand());
-            }
-        };
+        Comparator<Clothes> comparator =
+                (o1, o2) -> o1.getBrand().compareToIgnoreCase(o2.getBrand());
 
         Collections.sort(sortedList, comparator);
         displaySortedList(sortedList);
