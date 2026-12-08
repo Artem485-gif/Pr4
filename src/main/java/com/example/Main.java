@@ -69,7 +69,7 @@ public class Main {
                     showClothes();
                     break;
                 case "4":
-                    store.displaySortedClothes();
+                    sortingMenu();
                     break;
                 case "5":
                     FileStorage.saveToFile(store.getClothesList());
@@ -87,6 +87,40 @@ public class Main {
     /**
      * Підменю пошуку об'єктів.
      */
+    /**
+     * Підменю сортування товарів.
+     */
+    private void sortingMenu() {
+        boolean sorting = true;
+
+        while (sorting) {
+            System.out.println("\n========== СОРТУВАННЯ ОДЯГУ ==========");
+            System.out.println("1. Сортувати за назвою");
+            System.out.println("2. Сортувати за ціною");
+            System.out.println("3. Сортувати за брендом");
+            System.out.println("0. Повернутися до головного меню");
+            System.out.print("Ваш вибір: ");
+
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    store.displaySortedByName();
+                    break;
+                case "2":
+                    store.displaySortedByPrice();
+                    break;
+                case "3":
+                    store.displaySortedByBrand();
+                    break;
+                case "0":
+                    sorting = false;
+                    break;
+                default:
+                    System.out.println("Помилка! Введіть число від 0 до 3.");
+            }
+        }
+    }
     private void searchMenu() {
         boolean searching = true;
 

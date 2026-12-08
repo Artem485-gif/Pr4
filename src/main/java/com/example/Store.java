@@ -2,6 +2,7 @@ package com.example;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Locale;
 
 /**
@@ -212,21 +213,64 @@ public class Store {
      *
      * @return новий відсортований список товарів
      */
-    public ArrayList<Clothes> getSortedClothes() {
+    /**
+     * Сортування товарів за назвою.
+     */
+    public void displaySortedByName() {
         ArrayList<Clothes> sortedList =
                 new ArrayList<>(clothesList);
 
-        Collections.sort(sortedList);
+        Comparator<Clothes> comparator = new Comparator<Clothes>() {
+            @Override
+            public int compare(Clothes o1, Clothes o2) {
+                return o1.getName().compareToIgnoreCase(o2.getName());
+            }
+        };
 
-        return sortedList;
+        Collections.sort(sortedList, comparator);
+        displaySortedList(sortedList);
     }
 
     /**
-     * Виводить усі товари в алфавітному порядку.
+     * Сортування товарів за ціною.
      */
-    public void displaySortedClothes() {
-        ArrayList<Clothes> sortedList = getSortedClothes();
+    public void displaySortedByPrice() {
+        ArrayList<Clothes> sortedList =
+                new ArrayList<>(clothesList);
 
+        Comparator<Clothes> comparator = new Comparator<Clothes>() {
+            @Override
+            public int compare(Clothes o1, Clothes o2) {
+                return Double.compare(o1.getPrice(), o2.getPrice());
+            }
+        };
+
+        Collections.sort(sortedList, comparator);
+        displaySortedList(sortedList);
+    }
+
+    /**
+     * Сортування товарів за брендом.
+     */
+    public void displaySortedByBrand() {
+        ArrayList<Clothes> sortedList =
+                new ArrayList<>(clothesList);
+
+        Comparator<Clothes> comparator = new Comparator<Clothes>() {
+            @Override
+            public int compare(Clothes o1, Clothes o2) {
+                return o1.getBrand().compareToIgnoreCase(o2.getBrand());
+            }
+        };
+
+        Collections.sort(sortedList, comparator);
+        displaySortedList(sortedList);
+    }
+
+    /**
+     * Виведення відсортованого списку товарів.
+     */
+    private void displaySortedList(ArrayList<Clothes> sortedList) {
         if (sortedList.isEmpty()) {
             System.out.println("Магазин не містить товарів.");
             return;
@@ -239,5 +283,13 @@ public class Store {
         for (int i = 0; i < sortedList.size(); i++) {
             System.out.println((i + 1) + ". " + sortedList.get(i));
         }
+    }
+    /**
+     * Отримання копії списку, відсортованої за природним порядком.
+     */
+    public ArrayList<Clothes> getSortedClothes() {
+        ArrayList<Clothes> sortedList = new ArrayList<>(clothesList);
+        Collections.sort(sortedList);
+        return sortedList;
     }
 }
