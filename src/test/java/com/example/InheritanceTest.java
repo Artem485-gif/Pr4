@@ -55,7 +55,7 @@ class InheritanceTest {
     void shouldStoreDifferentObjectsInOneArrayList() {
         ArrayList<Clothes> clothesList = new ArrayList<>();
 
-        Clothes clothes = new Clothes(
+        Clothes clothes = new BasicClothes(
                 "Футболка",
                 ClothingSize.M,
                 ClothingType.T_SHIRT,
@@ -98,7 +98,7 @@ class InheritanceTest {
     void shouldUsePolymorphicToString() {
         ArrayList<Clothes> clothesList = new ArrayList<>();
 
-        clothesList.add(new Clothes(
+        clothesList.add(new BasicClothes(
                 "Футболка",
                 ClothingSize.M,
                 ClothingType.T_SHIRT,

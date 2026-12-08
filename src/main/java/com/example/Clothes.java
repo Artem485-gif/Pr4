@@ -6,7 +6,7 @@ import java.util.Objects;
  * Клас для зберігання інформації про одяг.
  * Підраховує кількість створених об'єктів.
  */
-public class Clothes {
+public abstract class Clothes implements Comparable<Clothes> {
 
     private String name;
     private ClothingSize size;
@@ -271,6 +271,30 @@ public class Clothes {
                     "Кількість повинна бути більшою за 0!");
         }
         this.quantity = quantity;
+    }
+
+
+    /**
+     * Порівнює товари за назвою для сортування.
+     *
+     * @param other інший товар
+     * @return результат порівняння назв
+     */
+    @Override
+    public int compareTo(Clothes other) {
+        if (other == null) {
+            throw new NullPointerException(
+                    "Не можна порівнювати товар з null!");
+        }
+
+        int result = String.CASE_INSENSITIVE_ORDER.compare(
+                this.name, other.name);
+
+        if (result == 0) {
+            return this.name.compareTo(other.name);
+        }
+
+        return result;
     }
 
     /**

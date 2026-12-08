@@ -12,10 +12,23 @@ public class Main {
 
     private final Scanner scanner = new Scanner(System.in);
     private final Store store = new Store("Магазин одягу");
+    private DatabaseManager databaseManager;
 
     public static void main(String[] args) {
+        if (args.length == 0) {
+            System.out.println("Вкажіть шлях до конфігураційного файлу!");
+            return;
+        }
+
         Main application = new Main();
-        application.run();
+
+        try (DatabaseManager database = new DatabaseManager(args[0])) {
+            application.databaseManager = database;
+            application.run();
+        } catch (java.io.IOException | java.sql.SQLException
+                 | IllegalArgumentException e) {
+            System.out.println("Помилка роботи з базою даних: " + e.getMessage());
+        }
     }
 
     /**
@@ -39,7 +52,8 @@ public class Main {
             System.out.println("1. Пошук об'єкта");
             System.out.println("2. Створити новий об'єкт");
             System.out.println("3. Вивести інформацію про всі об'єкти");
-            System.out.println("4. Завершити роботу");
+            System.out.println("4. Вивести відсортовану інформацію про всі об'єкти");
+            System.out.println("5. Завершити роботу");
             System.out.print("Ваш вибір: ");
 
             String choice = scanner.nextLine().trim();
@@ -55,12 +69,15 @@ public class Main {
                     showClothes();
                     break;
                 case "4":
+                    store.displaySortedClothes();
+                    break;
+                case "5":
                     FileStorage.saveToFile(store.getClothesList());
                     running = false;
                     System.out.println("Програму завершено.");
                     break;
                 default:
-                    System.out.println("Помилка! Введіть число від 1 до 4.");
+                    System.out.println("Помилка! Введіть число від 1 до 5.");
             }
         }
 
@@ -215,7 +232,7 @@ public class Main {
             String brand = readText("Бренд: ");
             int quantity = readInt("Кількість: ");
 
-            Clothes clothes = new Clothes(
+            Clothes clothes = new BasicClothes(
                     name, size, type, price, brand, quantity);
 
             addObject(clothes);
@@ -348,7 +365,13 @@ public class Main {
     private void addObject(Clothes object) {
         store.addNewClothes(object, object.getQuantity());
 
-        System.out.println("\nОб'єкт успішно створено та додано до списку!");
+        try {
+            databaseManager.saveClothes(object);
+            System.out.println("\nОб'єкт успішно додано до списку та бази даних!");
+        } catch (java.sql.SQLException e) {
+            System.out.println("Помилка збереження в базу даних: " + e.getMessage());
+        }
+
         System.out.println(object);
     }
 
@@ -495,5 +518,3 @@ public class Main {
         return result.toString();
     }
 }
-
-

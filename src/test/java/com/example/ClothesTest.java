@@ -14,7 +14,7 @@ class ClothesTest {
      */
     @Test
     void shouldThrowExceptionWhenInvalidPriceInSetter() {
-        Clothes clothes = new Clothes(
+        Clothes clothes = new BasicClothes(
                 "Футболка", "M", 500, "Adidas", 10);
 
         assertThrows(IllegalArgumentException.class,
@@ -26,7 +26,7 @@ class ClothesTest {
      */
     @Test
     void shouldThrowExceptionWhenInvalidQuantityInSetter() {
-        Clothes clothes = new Clothes(
+        Clothes clothes = new BasicClothes(
                 "Футболка", "M", 500, "Adidas", 10);
 
         assertThrows(IllegalArgumentException.class,
@@ -40,7 +40,7 @@ class ClothesTest {
     @Test
     void shouldThrowExceptionWhenInvalidConstructorData() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Clothes("", "M", -100, "Adidas", 10));
+                () -> new BasicClothes("", "M", -100, "Adidas", 10));
     }
 
     /**
@@ -48,7 +48,7 @@ class ClothesTest {
      */
     @Test
     void shouldCreateClothesWithValidData() {
-        Clothes clothes = new Clothes(
+        Clothes clothes = new BasicClothes(
                 "Футболка", "M", 500, "Adidas", 10);
 
         assertEquals("Футболка", clothes.getName());
