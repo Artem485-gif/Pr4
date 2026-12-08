@@ -15,7 +15,7 @@ class StoreTest {
     @Test
     void shouldAddNewClothes() {
         Store store = new Store("Магазин одягу");
-        Clothes clothes = new Clothes(
+        Clothes clothes = new BasicClothes(
                 "Футболка", ClothingSize.M, 500,
                 "Adidas", 2);
 
@@ -32,11 +32,11 @@ class StoreTest {
     void shouldIncreaseQuantityForExistingProduct() {
         Store store = new Store("Магазин одягу");
 
-        Clothes first = new Clothes(
+        Clothes first = new BasicClothes(
                 "Футболка", ClothingSize.M, 500,
                 "Adidas", 2);
 
-        Clothes second = new Clothes(
+        Clothes second = new BasicClothes(
                 "Футболка", ClothingSize.M, 500,
                 "Adidas", 3);
 
@@ -77,11 +77,11 @@ class StoreTest {
         Store store = new Store("Магазин одягу");
 
         store.addNewClothes(
-                new Clothes("Футболка", ClothingSize.M,
+                new BasicClothes("Футболка", ClothingSize.M,
                         500, "Adidas", 2), 2);
 
         store.addNewClothes(
-                new Clothes("Куртка", ClothingSize.L,
+                new BasicClothes("Куртка", ClothingSize.L,
                         3000, "Nike", 1), 1);
 
         assertEquals(1, store.searchByName("фут").size());
@@ -95,11 +95,11 @@ class StoreTest {
         Store store = new Store("Магазин одягу");
 
         store.addNewClothes(
-                new Clothes("Футболка", ClothingSize.M,
+                new BasicClothes("Футболка", ClothingSize.M,
                         500, "Adidas", 2), 2);
 
         store.addNewClothes(
-                new Clothes("Куртка", ClothingSize.L,
+                new BasicClothes("Куртка", ClothingSize.L,
                         3000, "Nike", 1), 1);
 
         assertEquals(1, store.searchByBrand("adidas").size());
@@ -113,11 +113,11 @@ class StoreTest {
         Store store = new Store("Магазин одягу");
 
         store.addNewClothes(
-                new Clothes("Футболка", ClothingSize.M,
+                new BasicClothes("Футболка", ClothingSize.M,
                         500, "Adidas", 2), 2);
 
         store.addNewClothes(
-                new Clothes("Куртка", ClothingSize.L,
+                new BasicClothes("Куртка", ClothingSize.L,
                         3000, "Nike", 1), 1);
 
         assertEquals(1, store.searchByPriceRange(400, 600).size());
@@ -141,7 +141,7 @@ class StoreTest {
     void shouldThrowExceptionWhenAddingInvalidQuantity() {
         Store store = new Store("Магазин одягу");
 
-        Clothes clothes = new Clothes(
+        Clothes clothes = new BasicClothes(
                 "Футболка", ClothingSize.M, 500,
                 "Adidas", 1);
 

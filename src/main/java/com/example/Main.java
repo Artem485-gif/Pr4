@@ -52,7 +52,8 @@ public class Main {
             System.out.println("1. Пошук об'єкта");
             System.out.println("2. Створити новий об'єкт");
             System.out.println("3. Вивести інформацію про всі об'єкти");
-            System.out.println("4. Завершити роботу");
+            System.out.println("4. Вивести відсортовану інформацію про всі об'єкти");
+            System.out.println("5. Завершити роботу");
             System.out.print("Ваш вибір: ");
 
             String choice = scanner.nextLine().trim();
@@ -68,12 +69,15 @@ public class Main {
                     showClothes();
                     break;
                 case "4":
+                    store.displaySortedClothes();
+                    break;
+                case "5":
                     FileStorage.saveToFile(store.getClothesList());
                     running = false;
                     System.out.println("Програму завершено.");
                     break;
                 default:
-                    System.out.println("Помилка! Введіть число від 1 до 4.");
+                    System.out.println("Помилка! Введіть число від 1 до 5.");
             }
         }
 
@@ -228,7 +232,7 @@ public class Main {
             String brand = readText("Бренд: ");
             int quantity = readInt("Кількість: ");
 
-            Clothes clothes = new Clothes(
+            Clothes clothes = new BasicClothes(
                     name, size, type, price, brand, quantity);
 
             addObject(clothes);
@@ -514,7 +518,3 @@ public class Main {
         return result.toString();
     }
 }
-
-
-
-

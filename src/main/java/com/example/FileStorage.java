@@ -88,7 +88,7 @@ public class FileStorage {
                             + "|" + shoes.getShoeSize()
                             + "|" + encode(shoes.getMaterial());
 
-                } else if (clothes.getClass() == Clothes.class) {
+                } else if (clothes.getClass() == BasicClothes.class) {
                     line = "C|" + encode(clothes.getName())
                             + "|" + clothes.getSize()
                             + "|" + clothes.getType()
@@ -182,7 +182,7 @@ public class FileStorage {
                                 "Неправильна кількість полів Clothes.");
                     }
 
-                    return new Clothes(
+                    return new BasicClothes(
                             decode(parts[1]),
                             ClothingSize.valueOf(parts[2]),
                             ClothingType.valueOf(parts[3]),

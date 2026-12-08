@@ -1,6 +1,7 @@
 package com.example;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Locale;
 
 /**
@@ -203,6 +204,40 @@ public class Store {
         for (int i = 0; i < clothesList.size(); i++) {
             System.out.println((i + 1) + ". "
                     + clothesList.get(i));
+        }
+    }
+
+    /**
+     * Повертає відсортований список товарів за назвою.
+     *
+     * @return новий відсортований список товарів
+     */
+    public ArrayList<Clothes> getSortedClothes() {
+        ArrayList<Clothes> sortedList =
+                new ArrayList<>(clothesList);
+
+        Collections.sort(sortedList);
+
+        return sortedList;
+    }
+
+    /**
+     * Виводить усі товари в алфавітному порядку.
+     */
+    public void displaySortedClothes() {
+        ArrayList<Clothes> sortedList = getSortedClothes();
+
+        if (sortedList.isEmpty()) {
+            System.out.println("Магазин не містить товарів.");
+            return;
+        }
+
+        System.out.println("\n========== ВІДСОРТОВАНИЙ СПИСОК ОДЯГУ ==========");
+        System.out.println("Кількість різних товарів: "
+                + sortedList.size());
+
+        for (int i = 0; i < sortedList.size(); i++) {
+            System.out.println((i + 1) + ". " + sortedList.get(i));
         }
     }
 }
