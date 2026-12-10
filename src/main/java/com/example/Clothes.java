@@ -116,6 +116,7 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
                     "Об'єкт для копіювання не може бути null!");
         }
 
+        this.uuid = UUID.randomUUID();
         this.name = other.name;
         this.size = other.size;
         this.type = other.type;
@@ -314,7 +315,7 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
     public String toString() {
         return "Clothes{" +
                 "uuid=" + uuid +
-                "name='" + name + '\'' +
+                ", name='" + name + '\'' +
                 ", size=" + size +
                 ", type=" + type +
                 ", price=" + price +
