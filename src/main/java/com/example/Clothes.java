@@ -93,14 +93,14 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
 
     private static ClothingSize parseSize(String size) {
         if (size == null || size.trim().isEmpty()) {
-            throw new IllegalArgumentException(
+            throw new InvalidFieldValueException(
                     "Розмір не може бути порожнім!");
         }
 
         try {
             return ClothingSize.valueOf(size.trim().toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException(
+            throw new InvalidFieldValueException(
                     "Невідомий розмір! Доступні: XS, S, M, L, XL, XXL.");
         }
     }
@@ -112,7 +112,7 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      */
     public Clothes(Clothes other) {
         if (other == null) {
-            throw new IllegalArgumentException(
+            throw new InvalidFieldValueException(
                     "Об'єкт для копіювання не може бути null!");
         }
 
@@ -133,7 +133,7 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      */
     private void validateText(String value, String field) {
         if (value == null || value.trim().isEmpty()) {
-            throw new IllegalArgumentException(
+            throw new InvalidFieldValueException(
                     field + " не може бути порожнім!");
         }
     }
@@ -182,7 +182,7 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      */
     public void setSize(ClothingSize size) {
         if (size == null) {
-            throw new IllegalArgumentException(
+            throw new InvalidFieldValueException(
                     "Розмір не може бути null!");
         }
         this.size = size;
@@ -213,7 +213,7 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      */
     public void setType(ClothingType type) {
         if (type == null) {
-            throw new IllegalArgumentException(
+            throw new InvalidFieldValueException(
                     "Тип одягу не може бути null!");
         }
         this.type = type;
@@ -235,7 +235,7 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      */
     public void setPrice(double price) {
         if (!Double.isFinite(price) || price <= 0) {
-            throw new IllegalArgumentException(
+            throw new InvalidFieldValueException(
                     "Ціна повинна бути більшою за 0!");
         }
         this.price = price;
@@ -276,7 +276,7 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      */
     public void setQuantity(int quantity) {
         if (quantity <= 0) {
-            throw new IllegalArgumentException(
+            throw new InvalidFieldValueException(
                     "Кількість повинна бути більшою за 0!");
         }
         this.quantity = quantity;

@@ -455,6 +455,8 @@ public class Main {
                 System.out.println("Не вдалося модифікувати товар.");
             }
 
+        } catch (ObjectNotFoundException e) {
+            System.out.println("Помилка модифікації: " + e.getMessage());
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка модифікації: " + e.getMessage());
         }
@@ -550,10 +552,12 @@ public class Main {
             return;
         }
 
-        if (store.delete(existing)) {
-            System.out.println("Товар успішно видалено!");
-        } else {
-            System.out.println("Не вдалося видалити товар.");
+        try {
+            if (store.delete(existing)) {
+                System.out.println("Товар успішно видалено!");
+            }
+        } catch (ObjectNotFoundException | InvalidFieldValueException e) {
+            System.out.println("Помилка видалення: " + e.getMessage());
         }
     }
     private void addObject(Clothes object) {

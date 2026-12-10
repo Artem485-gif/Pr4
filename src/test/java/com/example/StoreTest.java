@@ -159,4 +159,33 @@ class StoreTest {
         assertThrows(IllegalArgumentException.class,
                 () -> store.searchByPriceRange(1000, 500));
     }
+
+    @Test
+    void shouldThrowInvalidFieldValueExceptionForInvalidPrice() {
+        assertThrows(InvalidFieldValueException.class,
+                () -> new BasicClothes(
+                        "Футболка", ClothingSize.M, 0, "Adidas", 1));
+    }
+
+    @Test
+    void shouldThrowObjectNotFoundExceptionWhenDeletingMissingClothes() {
+        Store store = new Store("Магазин одягу");
+        Clothes clothes = new BasicClothes(
+                "Футболка", ClothingSize.M, 500, "Adidas", 1);
+
+        assertThrows(ObjectNotFoundException.class,
+                () -> store.delete(clothes));
+    }
+
+    @Test
+    void shouldThrowObjectNotFoundExceptionWhenUpdatingMissingClothes() {
+        Store store = new Store("Магазин одягу");
+        Clothes existing = new BasicClothes(
+                "Футболка", ClothingSize.M, 500, "Adidas", 1);
+        Clothes updated = new BasicClothes(
+                "Футболка", ClothingSize.L, 600, "Adidas", 2);
+
+        assertThrows(ObjectNotFoundException.class,
+                () -> store.update(existing, updated));
+    }
 }

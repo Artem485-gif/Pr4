@@ -128,13 +128,9 @@ public class Store {
      * @return true, якщо товар успішно змінено
      */
     public boolean update(Clothes existingObject, Clothes newObject) {
-        if (existingObject == null || newObject == null) {
-            return false;
-        }
+        if (existingObject == null || newObject == null) { throw new InvalidFieldValueException("Об'єкт товару не може бути null."); }
 
-        if (existingObject.getClass() != newObject.getClass()) {
-            return false;
-        }
+        if (existingObject.getClass() != newObject.getClass()) { throw new InvalidFieldValueException("Типи товарів для оновлення не збігаються."); }
 
         for (Clothes clothes : clothesList) {
             if (clothes.getUuid().equals(existingObject.getUuid())) {
@@ -173,8 +169,7 @@ public class Store {
                 return true;
             }
         }
-
-        return false;
+        throw new ObjectNotFoundException("Товар для оновлення не знайдено.");
     }
 
     /**
@@ -184,9 +179,7 @@ public class Store {
      * @return true, якщо товар успішно видалено
      */
     public boolean delete(Clothes existingObject) {
-        if (existingObject == null) {
-            return false;
-        }
+        if (existingObject == null) { throw new InvalidFieldValueException("Об'єкт товару не може бути null."); }
 
         for (int i = 0; i < clothesList.size(); i++) {
             if (clothesList.get(i).getUuid()
@@ -195,8 +188,7 @@ public class Store {
                 return true;
             }
         }
-
-        return false;
+        throw new ObjectNotFoundException("Товар для видалення не знайдено.");
     }
     /**
      * Пошук за назвою.
