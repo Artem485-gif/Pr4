@@ -1,12 +1,13 @@
 package com.example;
 
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Клас для зберігання інформації про одяг.
  * Підраховує кількість створених об'єктів.
  */
-public abstract class Clothes implements Comparable<Clothes> {
+public abstract class Clothes implements Comparable<Clothes>, Identifiable {
 
     private String name;
     private ClothingSize size;
@@ -14,6 +15,7 @@ public abstract class Clothes implements Comparable<Clothes> {
     private double price;
     private String brand;
     private int quantity;
+    private UUID uuid;
 /**
      * Створює об'єкт одягу.
      *
@@ -40,6 +42,7 @@ public abstract class Clothes implements Comparable<Clothes> {
      */
     public Clothes(String name, ClothingSize size, ClothingType type,
                    double price, String brand, int quantity) {
+        this.uuid = UUID.randomUUID();
         setName(name);
         setSize(size);
         setType(type);
@@ -83,6 +86,11 @@ public abstract class Clothes implements Comparable<Clothes> {
      * @param size текстове позначення розміру
      * @return значення перерахування
      */
+    @Override
+    public UUID getUuid() {
+        return uuid;
+    }
+
     private static ClothingSize parseSize(String size) {
         if (size == null || size.trim().isEmpty()) {
             throw new IllegalArgumentException(
@@ -305,6 +313,7 @@ public abstract class Clothes implements Comparable<Clothes> {
     @Override
     public String toString() {
         return "Clothes{" +
+                "uuid=" + uuid +
                 "name='" + name + '\'' +
                 ", size=" + size +
                 ", type=" + type +

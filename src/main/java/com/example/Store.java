@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Locale;
+import java.util.UUID;
 
 /**
  * Клас магазину для зберігання колекції одягу.
@@ -189,6 +190,42 @@ public class Store {
         return results;
     }
 
+    /**
+     * Пошук товару за UUID.
+     *
+     * @param uuidString UUID у текстовому форматі
+     * @return знайдений товар або null
+     * @throws IllegalArgumentException якщо UUID некоректний
+     */
+    public Clothes searchByUuid(String uuidString) {
+        if (uuidString == null || uuidString.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "UUID не може бути порожнім!");
+        }
+
+        String normalizedUuid = uuidString.trim();
+        UUID uuid;
+
+        try {
+            uuid = UUID.fromString(normalizedUuid);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(
+                    "Некоректний формат UUID!");
+        }
+
+        if (!uuid.toString().equalsIgnoreCase(normalizedUuid)) {
+            throw new IllegalArgumentException(
+                    "Некоректний формат UUID!");
+        }
+
+        for (Clothes clothes : clothesList) {
+            if (clothes.getUuid().equals(uuid)) {
+                return clothes;
+            }
+        }
+
+        return null;
+    }
     /**
      * Виведення всіх товарів.
      */
