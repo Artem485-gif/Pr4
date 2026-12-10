@@ -121,6 +121,84 @@ public class Store {
     }
 
     /**
+     * Модифікує дані товару в колекції.
+     *
+     * @param existingObject товар, який потрібно змінити
+     * @param newObject нові дані товару
+     * @return true, якщо товар успішно змінено
+     */
+    public boolean update(Clothes existingObject, Clothes newObject) {
+        if (existingObject == null || newObject == null) {
+            return false;
+        }
+
+        if (existingObject.getClass() != newObject.getClass()) {
+            return false;
+        }
+
+        for (Clothes clothes : clothesList) {
+            if (clothes.getUuid().equals(existingObject.getUuid())) {
+                clothes.setName(newObject.getName());
+                clothes.setSize(newObject.getClothingSize());
+                clothes.setType(newObject.getType());
+                clothes.setPrice(newObject.getPrice());
+                clothes.setBrand(newObject.getBrand());
+                clothes.setQuantity(newObject.getQuantity());
+
+                if (clothes instanceof Pants) {
+                    Pants current = (Pants) clothes;
+                    Pants updated = (Pants) newObject;
+                    current.setWaistSize(updated.getWaistSize());
+                    current.setLength(updated.getLength());
+
+                } else if (clothes instanceof Shirts) {
+                    Shirts current = (Shirts) clothes;
+                    Shirts updated = (Shirts) newObject;
+                    current.setSleeveType(updated.getSleeveType());
+                    current.setCollarSize(updated.getCollarSize());
+
+                } else if (clothes instanceof Jacket) {
+                    Jacket current = (Jacket) clothes;
+                    Jacket updated = (Jacket) newObject;
+                    current.setSeason(updated.getSeason());
+                    current.setHasHood(updated.isHasHood());
+
+                } else if (clothes instanceof Shoes) {
+                    Shoes current = (Shoes) clothes;
+                    Shoes updated = (Shoes) newObject;
+                    current.setShoeSize(updated.getShoeSize());
+                    current.setMaterial(updated.getMaterial());
+                }
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Видаляє товар із колекції за UUID.
+     *
+     * @param existingObject товар, який потрібно видалити
+     * @return true, якщо товар успішно видалено
+     */
+    public boolean delete(Clothes existingObject) {
+        if (existingObject == null) {
+            return false;
+        }
+
+        for (int i = 0; i < clothesList.size(); i++) {
+            if (clothesList.get(i).getUuid()
+                    .equals(existingObject.getUuid())) {
+                clothesList.remove(i);
+                return true;
+            }
+        }
+
+        return false;
+    }
+    /**
      * Пошук за назвою.
      */
     public ArrayList<Clothes> searchByName(String name) {

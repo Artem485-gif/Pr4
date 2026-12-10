@@ -53,7 +53,9 @@ public class Main {
             System.out.println("2. Створити новий об'єкт");
             System.out.println("3. Вивести інформацію про всі об'єкти");
             System.out.println("4. Вивести відсортовану інформацію про всі об'єкти");
-            System.out.println("5. Завершити роботу");
+            System.out.println("5. Модифікувати товар");
+            System.out.println("6. Видалити товар");
+            System.out.println("7. Завершити роботу");
             System.out.print("Ваш вибір: ");
 
             String choice = scanner.nextLine().trim();
@@ -72,12 +74,18 @@ public class Main {
                     sortingMenu();
                     break;
                 case "5":
+                    modifyObjectMenu();
+                    break;
+                case "6":
+                    deleteObjectMenu();
+                    break;
+                case "7":
                     FileStorage.saveToFile(store.getClothesList());
                     running = false;
                     System.out.println("Програму завершено.");
                     break;
                 default:
-                    System.out.println("Помилка! Введіть число від 1 до 5.");
+                    System.out.println("Помилка! Введіть число від 1 до 7.");
             }
         }
 
@@ -396,6 +404,158 @@ public class Main {
     /**
      * Додає створений об'єкт до спільного списку.
      */
+    /**
+     * Вибір товару для модифікації або видалення.
+     */
+    private Clothes selectClothesForChange() {
+        ArrayList<Clothes> clothes = store.getClothesList();
+
+        if (clothes.isEmpty()) {
+            System.out.println("Список товарів порожній.");
+            return null;
+        }
+
+        System.out.println("\n========== СПИСОК ТОВАРІВ ==========");
+
+        for (int i = 0; i < clothes.size(); i++) {
+            Clothes object = clothes.get(i);
+            System.out.println((i + 1) + ". " + object);
+            System.out.println("   UUID: " + object.getUuid());
+        }
+
+        int selected = readIntInRange(
+                "Оберіть номер товару: ", 1, clothes.size());
+
+        return clothes.get(selected - 1);
+    }
+
+    /**
+     * Модифікація вибраного товару.
+     */
+    private void modifyObjectMenu() {
+        System.out.println("\n========== МОДИФІКАЦІЯ ТОВАРУ ==========");
+
+        Clothes existing = selectClothesForChange();
+
+        if (existing == null) {
+            return;
+        }
+
+        try {
+            Clothes updated = createUpdatedObject(existing);
+
+            if (store.update(existing, updated)) {
+                System.out.println("Товар успішно модифіковано!");
+                System.out.println("Оновлена інформація:");
+                System.out.println(existing);
+                if (!(existing instanceof BasicClothes)) {
+                    System.out.println("UUID: " + existing.getUuid());
+                }
+            } else {
+                System.out.println("Не вдалося модифікувати товар.");
+            }
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Помилка модифікації: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Створення оновленого об'єкта відповідного типу.
+     */
+    private Clothes createUpdatedObject(Clothes existing) {
+        String name = readText("Нова назва: ");
+
+        ClothingSize size = readEnum(
+                "Новий розмір " + enumValues(ClothingSize.values()) + ": ",
+                ClothingSize.class);
+
+        double price = readDouble("Нова ціна: ");
+        String brand = readText("Новий бренд: ");
+        int quantity = readInt("Нова кількість: ");
+
+        if (existing instanceof Pants) {
+            Pants old = (Pants) existing;
+
+            int waistSize = readInt("Новий обхват талії (см): ");
+            int length = readInt("Нова довжина штанів (см): ");
+
+            return new Pants(
+                    name, size, price, brand, quantity,
+                    waistSize, length);
+        }
+
+        if (existing instanceof Shirts) {
+            String sleeveType = readText("Новий тип рукава: ");
+            int collarSize = readInt("Новий обхват коміра (см): ");
+
+            return new Shirts(
+                    name, size, price, brand, quantity,
+                    sleeveType, collarSize);
+        }
+
+        if (existing instanceof Jacket) {
+            String season = readText("Новий сезон: ");
+            boolean hasHood = readYesNo(
+                    "Наявність капюшона (так/ні): ");
+
+            return new Jacket(
+                    name, size, price, brand, quantity,
+                    season, hasHood);
+        }
+
+        if (existing instanceof Shoes) {
+            int shoeSize = readIntInRange(
+                    "Новий розмір взуття (15-50): ", 15, 50);
+            String material = readText("Новий матеріал: ");
+
+            return new Shoes(
+                    name, size, price, brand, quantity,
+                    shoeSize, material);
+        }
+
+        if (existing instanceof BasicClothes) {
+            ClothingType type = readEnum(
+                    "Новий тип " + enumValues(ClothingType.values()) + ": ",
+                    ClothingType.class);
+
+            return new BasicClothes(
+                    name, size, type, price, brand, quantity);
+        }
+
+        throw new IllegalArgumentException(
+                "Невідомий тип товару.");
+    }
+
+    /**
+     * Видалення вибраного товару.
+     */
+    private void deleteObjectMenu() {
+        System.out.println("\n========== ВИДАЛЕННЯ ТОВАРУ ==========");
+
+        Clothes existing = selectClothesForChange();
+
+        if (existing == null) {
+            return;
+        }
+
+        System.out.println("\nВибраний товар:");
+        System.out.println(existing);
+
+        boolean confirmed = readYesNo(
+                "Підтвердити видалення (так/ні): ");
+
+        if (!confirmed) {
+            System.out.println("Видалення скасовано.");
+            return;
+        }
+
+        if (store.delete(existing)) {
+            System.out.println("Товар успішно видалено!");
+        } else {
+            System.out.println("Не вдалося видалити товар.");
+        }
+    }
     private void addObject(Clothes object) {
         store.addNewClothes(object, object.getQuantity());
 
